@@ -1,0 +1,31 @@
+# Local environment files
+.env
+.env.*
+
+# Python environments and caches
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/.mypy_cache/
+**/.pytest_cache/
+**/.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Generated gRPC stubs
+src/**/app/gen/
+
+# Packaging/build artifacts
+build/
+dist/
+**/*.egg-info/
+
+# Logs
+*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
