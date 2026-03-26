@@ -1,0 +1,45 @@
+@startuml er_diagram
+
+entity "Рейсы" as flights {
+* id: INT
+---
+company: TEXT
+flight_num: TEXT
+departure_airport_code: TEXT
+arrival_airport_code: TEXT
+departure_time: TIMESTAMPTZ
+arrival_time: TIMESTAMPTZ
+total_seats: INT
+available_seats: INT
+price_kopecks: INT
+status: ENUM
+}
+
+entity "Резервация мест" as seat_reservations {
+* id: INT
+---
+flight_id: INT
+booking_id: TEXT
+seat_count: INT
+status: ENUM
+created_at: TIMESTAMPTZ
+}
+
+entity "Бронирование" as bookings {
+* id: TEXT
+---
+user_id: INT
+flight_id: INT
+passenger_name: TEXT
+passenger_email: TEXT
+seat_count: INT
+price_kopecks: INT
+created_at: TIMESTAMPTZ
+status: ENUM
+}
+
+flights ||--o{ bookings : Logical Reference: id -> flight_id
+flights ||--o{ seat_reservations : DB PK -> FK: id -> flight_id
+bookings ||--|| seat_reservations : Logical Reference: id -> booking_id 
+
+@enduml
